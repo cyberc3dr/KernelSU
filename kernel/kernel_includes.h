@@ -614,8 +614,12 @@ DEFINE_SCOPE_EXIT(kfree, void *);
  * - k7.2 deprecated strncpy, torvalds/linux 079a028
  * - k6.8 deprecated strlcpy, torvalds/linux d262700
  */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
 #define strncpy(...) static_assert(1 == 0, "strncpy has been deprecated, please use strscpy instead")
+#endif
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 8, 0)
 #define strlcpy(...) static_assert(1 == 0, "strlcpy has been deprecated, please use strscpy instead")
+#endif
 
 /**
  * workaround for gcc 4.9 with -std=gnu11 enabled
